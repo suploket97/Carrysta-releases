@@ -1,0 +1,45 @@
+# Feedback / idea form. Carrysta's Help ▸ Report a problem fills the fields whose id is given in its link
+# (idea, version, os), so keep those ids in step with carrysta/core/feedback.py.
+name: Feedback or idea
+description: Suggest an analysis, a plot, an improvement, or tell us what was confusing.
+title: "[Feedback] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every suggestion is read. For a new statistical method, a reference (paper, book or R package) helps a lot.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of feedback is it?
+      options:
+        - New analysis, test or plot
+        - Improvement to something that exists
+        - Something was confusing or hard to find
+        - Translation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your feedback
+      description: What would you like, and what would it help you do?
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Method reference (if any)
+      description: Paper, textbook, or R / Python package that does this.
+  - type: input
+    id: version
+    attributes:
+      label: Carrysta version
+      placeholder: "0.1.0"
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "Windows 11 / macOS 15 / Ubuntu 24.04"
